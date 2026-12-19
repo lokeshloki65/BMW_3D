@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BMW M5 (G90) Alpine White &amp; All Series — 3D Interactive Showroom | Innovation Hacks (Lokesh)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+
+  <!-- Smooth Cinema Preloader Curtain (Dismisses automatically once opening showroom frames load) -->
+  <div class="preloader" id="preloader">
+    <div class="preloader-inner">
+      <span class="m-stripes big"><i></i><i></i><i></i></span>
+      <div class="preloader-title">BMW <b>M</b> · 3D SHOWROOM</div>
+      <div class="preloader-bar"><span id="preloader-fill"></span></div>
+    </div>
+  </div>
+
+  <!-- Razor-Thin Top Scroll Progress Line -->
+  <div class="global-scroll-track"><span id="global-scroll-fill"></span></div>
+
+  <!-- Architectural Indexed Motorsport Header with Magnetic M-Tricolor Glide Indicator -->
+  <header class="navbar" id="navbar">
+    <a href="#showroom" class="nav-brand">
+      <span class="m-stripes" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span class="brand-word">BMW <b>M</b></span>
+      <span class="brand-region">INDIA · G90</span>
+    </a>
+    <nav class="nav-links" id="nav-links">
+      <a href="#showroom" class="active"><em>01</em><span>Showroom</span></a>
+      <a href="#studio-lineup"><em>02</em><span>All Models</span></a>
+      <a href="#configurator"><em>03</em><span>Paint Studio</span></a>
+      <a href="#anatomy"><em>04</em><span>3D Anatomy</span></a>
+      <a href="#cockpit"><em>05</em><span>Cockpit</span></a>
+      <a href="#fleet-orbit"><em>06</em><span>Orbit Fleet</span></a>
+      <a href="#compare"><em>07</em><span>Telemetry</span></a>
+      <i class="nav-glide-bar" id="nav-glide-bar" aria-hidden="true"></i>
+    </nav>
+    <div class="nav-actions">
+      <button class="nav-tour-btn" id="btn-auto-tour" title="Press Spacebar for Hands-Free Smooth Cinema Scroll">
+        <span class="tour-label">Cinema Tour</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ==================== CHAPTER 1: REAL SHOWROOM GLASS-DOOR FLY-THROUGH (120 REAL FRAMES) ==================== -->
+  <section class="scroll-stage" id="showroom">
+    <div class="sticky-viewport">
+      <canvas id="showroom-canvas"></canvas>
+      <div class="cinema-vignette"></div>
+
+      <div class="stage-overlay stage-title-center" id="intro-hero-copy">
+        <div class="m-eyebrow">
+          <span class="m-stripes"><i></i><i></i><i></i></span>
+          <span>BMW M GMBH · ALPINE WHITE FLAGSHIP</span>
+        </div>
+        <h1>Sheer Driving<br />Dominance.</h1>
+        <p class="hero-sub">Scroll to enter the BMW M Showroom</p>
+      </div>
+
+      <div class="stage-overlay stage-arrival-copy hidden-copy" id="showroom-inside-copy">
+        <p class="editorial-kicker">2026 BMW M5 SEDAN (G90) · ALPINE WHITE</p>
+        <h2>727 PS. Zero Compromise.</h2>
+        <p class="editorial-desc">
+          A twin-turbocharged 4.4-liter M Hybrid V8 paired with M xDrive rear-bias dynamics — crafted down to every carbon weave.
+        </p>
+        <div class="hairline-stats">
+          <div><b>727 PS</b><span>Combined Power</span></div>
+          <div><b>3.5 s</b><span>0–100 km/h</span></div>
+          <div><b>1,000 Nm</b><span>Peak Torque</span></div>
+          <div><b>₹2.12 Cr</b><span>Ex-Showroom</span></div>
+        </div>
+      </div>
+
+      <div class="scroll-cue" id="scroll-cue">
+        <span>SCROLL TO ENTER</span>
+        <div class="scroll-cue-line"><i></i></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== CHAPTER 2: 360° LIVE TURNTABLE + ALL 11 BMW MODELS SHOWROOM ==================== -->
+  <section class="studio-section" id="studio-lineup">
+    <div class="studio-topbar">
+      <div class="cat-filters" id="cat-filters">
+        <button class="cat-btn active" data-cat="all">All Series (11)</button>
+        <button class="cat-btn" data-cat="M Series">M Series</button>
+        <button class="cat-btn" data-cat="M Performance">M Performance</button>
+        <button class="cat-btn" data-cat="Electric & Luxury">Electric &amp; Luxury</button>
+      </div>
+      <div class="model-tabs" id="model-tabs" role="tablist" aria-label="Select BMW Model"></div>
+    </div>
+
+    <div class="studio-grid">
+      <div class="studio-left">
+        <p class="spec-kicker" id="m-badge">FLAGSHIP M HYBRID V8</p>
+        <h2 class="spec-title" id="m-name">BMW M5 Sedan (G90)</h2>
+        <p class="spec-price-row">
+          <span class="price-tag-label">Official India Ex-Showroom</span>
+          <strong id="m-price">₹2.12 Crore</strong>
+        </p>
+        <p class="spec-summary" id="m-summary"></p>
+
+        <div class="studio-actions">
+          <a href="#configurator" class="btn-solid">Paint Studio →</a>
+          <a href="#anatomy" class="btn-line">3D Exploded V8</a>
+        </div>
+
+        <div class="power-anchor">
+          <strong id="m-hp">727 PS</strong>
+          <span id="m-hp-sub">717 bhp Combined Output</span>
+        </div>
+      </div>
+
+      <!-- Center Dual Stage: Live 360° Drag-Orbit Turntable for M5 + Ultra-Crisp Studio Photography for All 11 Models -->
+      <div class="studio-stage" id="studio-stage">
+        <canvas id="orbit-canvas" width="1280" height="720"></canvas>
+        <img id="studio-car-img" src="./assets/images/m5_alpine_white.jpg" alt="BMW Alpine White Studio" />
+        <div class="studio-edge-blend"></div>
+
+        <div class="stage-controls">
+          <div class="orbit-mode-row" id="orbit-mode-row">
+            <button class="mode-link active" id="btn-mode-360">360° Live Turntable</button>
+            <span class="sep">/</span>
+            <button class="mode-link" id="btn-mode-photo">Studio Still</button>
+          </div>
+
+          <!-- Precision 360° Orbital Arc + Live Angle Readout -->
+          <div class="orbit-hud" id="orbit-drag-label">
+            <svg class="orbit-arc-svg" viewBox="0 0 360 36" fill="none" aria-hidden="true">
+              <path d="M 16 14 Q 180 34 344 14" stroke="rgba(255,255,255,0.2)" stroke-width="1" />
+              <path id="orbit-arc-active" d="M 16 14 Q 180 34 344 14" stroke="url(#mArcGrad)" stroke-width="1.8" stroke-dasharray="334" stroke-dashoffset="260" />
+              <circle id="orbit-arc-dot" cx="90" cy="21" r="3" fill="#009ada" />
+              <defs>
+                <linearGradient id="mArcGrad" x1="0" y1="0" x2="360" y2="0" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#009ada" />
+                  <stop offset="50%" stop-color="#1c69d4" />
+                  <stop offset="100%" stop-color="#e7222e" />
+                </linearGradient>
+              </defs>
+            </svg>
+            <div class="orbit-hud-caption">
+              <span class="orbit-hint-text">DRAG TO ORBIT ALPINE WHITE M5</span>
+              <strong class="orbit-deg" id="orbit-deg-readout">029°</strong>
+            </div>
+          </div>
+
+          <!-- Sculptural Frameless Fleet Dial & Hairline Compass Controls -->
+          <div class="fleet-dial-bar">
+            <button class="dial-nav-btn" id="btn-prev-model" aria-label="Previous Model">
+              <svg width="24" height="12" viewBox="0 0 24 12" fill="none"><path d="M23 6H2M2 6L7 1M2 6L7 11" stroke="currentColor" stroke-width="1.3"/></svg>
+              <span>PREV</span>
+            </button>
+
+            <div class="dial-center-readout">
+              <div class="dial-num-wrap">
+                <strong id="model-counter-cur">01</strong>
+                <span class="dial-slash">/</span>
+                <small id="model-counter-tot">11</small>
+              </div>
+              <div class="dial-ticks" id="dial-ticks" aria-label="Jump to model"></div>
+            </div>
+
+            <button class="dial-nav-btn" id="btn-next-model" aria-label="Next Model">
+              <span>NEXT</span>
+              <svg width="24" height="12" viewBox="0 0 24 12" fill="none"><path d="M1 6H22M22 6L17 1M22 6L17 11" stroke="currentColor" stroke-width="1.3"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="studio-right" id="m-highlights"></div>
+    </div>
+
+    <div class="telemetry-bar">
+      <div><small>Powertrain</small><strong id="t-engine">4.4L Twin-Turbo V8 + M Hybrid</strong></div>
+      <div><small>Peak Torque</small><strong id="t-torque">1,000 Nm</strong></div>
+      <div><small>0–100 km/h</small><strong id="t-accel">3.5 s</strong></div>
+      <div><small>Transmission</small><strong id="t-trans">8-Speed M Steptronic · M xDrive</strong></div>
+      <div><small>Top Speed</small><strong id="t-top">305 km/h</strong></div>
+    </div>
+  </section>
+
+  <!-- ==================== CHAPTER 3: INDIVIDUAL PAINT STUDIO (6 REAL HORIZON-LIT STUDIO SHOTS) ==================== -->
+  <section class="configurator-section" id="configurator">
+    <div class="config-left" id="config-left-bg">
+      <div class="config-header">
+        <div>
+          <span class="cfg-eyebrow">BMW INDIVIDUAL STUDIO</span>
+          <h2>BMW M5 Sedan (G90)</h2>
+        </div>
+        <div class="cfg-active-meta" id="cfg-active-finish">Alpine White Metallic</div>
+      </div>
+
+      <div class="config-stage" id="config-stage">
+        <img id="cfg-img-base" src="./assets/images/m5_alpine_white.jpg" alt="BMW M5 Paint Studio" />
+        <img id="cfg-img-fade" src="./assets/images/m5_alpine_white.jpg" alt="" class="fade-layer" />
+        <!-- Pixel-Locked Photorealistic Forged Alloy & Brake Caliper Swap Layer (All 9 Combinations!) -->
+        <img id="cfg-wheel-layer" src="./assets/images/wheels/w_black_c_gold.png" alt="" class="wheel-layer" />
+        <div class="wheel-gleam" id="wheel-gleam" aria-hidden="true"></div>
+        <!-- M-Tricolor Laser Scan Beam triggered on Save Build -->
+        <div class="build-scan-beam" id="build-scan-beam" aria-hidden="true"></div>
+      </div>
+
+      <div class="config-footer-bar">
+        <div>
+          <span class="cfg-price-label">Configured Ex-Showroom (India)</span>
+          <strong class="cfg-price-val" id="cfg-price">₹2,20,50,000</strong>
+        </div>
+        <button class="btn-reserve" id="btn-reserve">
+          <span class="reserve-text">Save Build →</span>
+          <span class="reserve-beam" aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="config-right">
+      <a href="#studio-lineup" class="back-link">← Back to All 11 BMW Models</a>
+      <h2>Individual Paint Studio</h2>
+      <p class="cfg-sub">Switch live across 6 authentic BMW Individual finishes, 3 forged alloy styles, and 3 M brake calipers — rendered in real time on the vehicle.</p>
+
+      <div class="cfg-group">
+        <label>Exterior Paint — <strong id="lbl-paint">Alpine White Metallic</strong></label>
+        <div class="swatch-grid" id="paint-swatches"></div>
+      </div>
+
+      <div class="cfg-group">
+        <label>M Forged Light-Alloy Wheels — <strong id="lbl-wheel">20"/21" Jet Black Double-Spoke</strong></label>
+        <div class="opt-row" id="wheel-opts">
+          <button class="opt-btn active" data-key="black" data-name='20"/21" Jet Black Double-Spoke' data-delta="0"><i class="opt-dot" style="background:#1c1f26"></i>Jet Black</button>
+          <button class="opt-btn" data-key="bronze" data-name='20"/21" Frozen Gold Bronze' data-delta="320000"><i class="opt-dot" style="background:linear-gradient(135deg,#c99a5b,#6b4720)"></i>Gold Bronze</button>
+          <button class="opt-btn" data-key="silver" data-name='20"/21" Bi-Color Machined Silver' data-delta="180000"><i class="opt-dot" style="background:linear-gradient(135deg,#eef2f7,#768292)"></i>Machined Silver</button>
+        </div>
+      </div>
+
+      <div class="cfg-group">
+        <label>M Brake Calipers — <strong id="lbl-caliper">Gold Carbon-Ceramic</strong></label>
+        <div class="opt-row" id="caliper-opts">
+          <button class="opt-btn active" data-key="gold" data-name="Gold Carbon-Ceramic" data-delta="850000"><i class="opt-dot" style="background:#d9a42e"></i>Gold Ceramic</button>
+          <button class="opt-btn" data-key="red" data-name="M Compound Red" data-delta="0"><i class="opt-dot" style="background:#e7222e"></i>M Red</button>
+          <button class="opt-btn" data-key="blue" data-name="M Compound Blue" data-delta="0"><i class="opt-dot" style="background:#1c69d4"></i>M Blue</button>
+        </div>
+      </div>
+
+      <div class="cfg-summary">
+        <span>ACTIVE SPECIFICATION</span>
+        <strong id="cfg-summary-text">BMW M5 (G90) · Alpine White Metallic · 20"/21" Jet Black · Gold Carbon-Ceramic</strong>
+      </div>
+    </div>
+
+    <!-- Full-Bleed Obsidian Atelier Build Confirmation Curtain (Zero Boxy Modal) -->
+    <div class="build-dossier" id="build-dossier" aria-hidden="true">
+      <div class="dossier-inner">
+        <div class="dossier-top">
+          <div class="dossier-badge">
+            <svg class="dossier-check" viewBox="0 0 36 36" fill="none">
+              <circle cx="18" cy="18" r="16" stroke="rgba(0,154,218,0.4)" stroke-width="1.2"/>
+              <path class="check-path" d="M11 18.5L16 23.5L25.5 13" stroke="#009ada" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <div>
+              <span class="dossier-eyebrow">BMW INDIVIDUAL COMMISSION LOCKED</span>
+              <strong class="dossier-code" id="dossier-code">BMW-IND-G90-727</strong>
+            </div>
+          </div>
+          <button class="dossier-close" id="dossier-close" aria-label="Close Build Summary">ESC / CLOSE ×</button>
+        </div>
+
+        <div class="dossier-visual">
+          <canvas id="dossier-canvas" width="1280" height="720"></canvas>
+        </div>
+
+        <div class="dossier-specs">
+          <div><small>EXTERIOR PAINT</small><strong id="dos-paint">Alpine White Metallic</strong></div>
+          <div><small>FORGED WHEELS</small><strong id="dos-wheel">20"/21" Jet Black Double-Spoke</strong></div>
+          <div><small>BRAKE CALIPERS</small><strong id="dos-caliper">Gold Carbon-Ceramic</strong></div>
+          <div><small>INDIA EX-SHOWROOM</small><strong id="dos-price">₹2,20,50,000</strong></div>
+        </div>
+
+        <div class="dossier-actions">
+          <button class="btn-solid" id="btn-download-spec">Download Configured Spec PNG ↓</button>
+          <button class="btn-line" id="btn-continue-tour">Continue Exploring Showroom</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== CHAPTER 4: 20-SECOND 3D EXPLODED V8 ANATOMY + OLED REASSEMBLY (220 REAL FRAMES) ==================== -->
+  <section class="anatomy-scroll-stage" id="anatomy">
+    <div class="anatomy-sticky">
+      <canvas id="anatomy-canvas"></canvas>
+      <div class="anatomy-vignette"></div>
+
+      <!-- Thin Engineering Leader Callouts (Appear strictly while car is exploded 0.22 -> 0.62!) -->
+      <div class="callouts-layer">
+        <div class="callout-pin" style="left:6.5%; top:18%;" data-min="0.22" data-max="0.62">
+          <span class="pin-title">4.4L TWINPOWER S68 V8</span>
+          <span class="pin-sub">585 PS · Twin-Scroll Turbos</span>
+        </div>
+        <div class="callout-pin" style="left:22%; top:12%;" data-min="0.26" data-max="0.62">
+          <span class="pin-title">M CARBON FIBER ROOF</span>
+          <span class="pin-sub">Lightweight CFRP Center</span>
+        </div>
+        <div class="callout-pin" style="right:7%; top:18%;" data-min="0.30" data-max="0.62">
+          <span class="pin-title">M HYBRID E-DRIVE UNIT</span>
+          <span class="pin-sub">197 PS · Copper-Gold Motor</span>
+        </div>
+        <div class="callout-pin" style="left:6.5%; bottom:34%;" data-min="0.34" data-max="0.62">
+          <span class="pin-title">CARBON CERAMIC BRAKES</span>
+          <span class="pin-sub">420mm Front · Gold Calipers</span>
+        </div>
+        <div class="callout-pin" style="right:7%; bottom:26%;" data-min="0.38" data-max="0.62">
+          <span class="pin-title">QUAD M TITANIUM EXHAUST</span>
+          <span class="pin-sub">Active Acoustic Flaps</span>
+        </div>
+      </div>
+
+      <div class="anatomy-copy" id="anatomy-copy-explode">
+        <span class="editorial-kicker">3D EXPLODED ENGINEERING</span>
+        <h2>Every Layer Exposed.</h2>
+        <p>Scroll continuously to separate the Alpine White body panels, carbon roof, S68 twin-turbo V8, and hybrid drive — then reassemble into glowing M OLED taillights.</p>
+      </div>
+
+      <div class="anatomy-copy hidden-copy" id="anatomy-copy-oled">
+        <span class="editorial-kicker">SCULPTED SIGNATURE</span>
+        <h2>M OLED Ignition.</h2>
+        <p>Precision-locked back into one aerodynamic Alpine White silhouette with laser-sharp rear crimson lighting.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== CHAPTER 5: BMW M5 CARBON & CURVED DISPLAY COCKPIT (100 REAL FRAMES) ==================== -->
+  <section class="cinema-scroll-band" id="cockpit">
+    <div class="sticky-viewport">
+      <canvas id="cockpit-canvas"></canvas>
+      <div class="cinema-vignette"></div>
+
+      <div class="band-copy-left">
+        <span class="editorial-kicker">DRIVER-FOCUSED COCKPIT</span>
+        <h2>Carbon. Leather.<br />Curved Telemetry.</h2>
+        <p>Scroll inside the M5 cabin — featuring the floating BMW Curved Display, red M1/M2 track shortcut paddles, and illuminated M Interaction Bar.</p>
+        <div class="hairline-stats compact">
+          <div><b>14.9"</b><span>Curved Display</span></div>
+          <div><b>M1 / M2</b><span>Instant Modes</span></div>
+          <div><b>CFRP</b><span>Carbon Trim</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== CHAPTER 6: MULTI-COLOR BMW M SHOWROOM PARADE (100 REAL FRAMES) ==================== -->
+  <section class="cinema-scroll-band" id="parade">
+    <div class="sticky-viewport">
+      <canvas id="parade-canvas"></canvas>
+      <div class="cinema-vignette"></div>
+
+      <div class="band-copy-right">
+        <span class="editorial-kicker">BMW INDIVIDUAL COLLECTION</span>
+        <h2>Every Color of M.</h2>
+        <p>Isle of Man Green M3 · Marina Bay Blue M4 · Toronto Red M2 · Black Sapphire M8 — engineered to command every lane.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== CHAPTER 7: COLORFUL 16-CAR COMMERCIAL RUNWAY SHOWCASE ==================== -->
+  <section class="orbit-fleet-section" id="fleet-orbit">
+    <div class="orbit-fleet-head">
+      <div>
+        <span class="editorial-kicker">BMW INDIA COLLECTION · ALL SERIES &amp; INDIVIDUAL FINISHES</span>
+        <h2>Every BMW Series. One Showroom.</h2>
+      </div>
+      <div class="orbit-fleet-controls">
+        <button class="orbit-ctrl-btn" id="fleet-prev" aria-label="Previous Car">← PREV</button>
+        <button class="orbit-ctrl-btn" id="fleet-toggle-play" aria-label="Pause or Resume Showcase">PAUSE SHOWCASE</button>
+        <button class="orbit-ctrl-btn" id="fleet-next" aria-label="Next Car">NEXT →</button>
+      </div>
+    </div>
+
+    <!-- Full-Width Clean Runway Stage: Enter Right -> Hero Stop on Center Circle -> Climb Out Top-Left Corner -->
+    <div class="oval-stage" id="oval-stage">
+      <div class="podium-ambient-glow" id="podium-ambient-glow" aria-hidden="true"></div>
+
+      <!-- Subtle Architectural Runway Guide + Center Circular Turntable Rings -->
+      <svg class="oval-stage-svg" viewBox="0 0 1440 520" preserveAspectRatio="xMidYMid slice" fill="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="runwayPathGrad" x1="1420" y1="450" x2="20" y2="60" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="rgba(255,255,255,0)" />
+            <stop offset="30%" stop-color="rgba(0,154,218,0.22)" />
+            <stop offset="50%" stop-color="rgba(255,255,255,0.42)" />
+            <stop offset="78%" stop-color="rgba(231,34,46,0.22)" />
+            <stop offset="100%" stop-color="rgba(255,255,255,0)" />
+          </linearGradient>
+        </defs>
+        <!-- Clean Right -> Center -> Top-Left Commercial Trajectory Line -->
+        <path d="M 1420 432 C 1070 398, 920 356, 720 356 C 510 356, 330 232, 36 58" stroke="url(#runwayPathGrad)" stroke-width="1" stroke-dasharray="5 9" />
+        <!-- Center Circular Architectural Podium Rings -->
+        <ellipse cx="720" cy="364" rx="290" ry="52" stroke="rgba(255,255,255,0.22)" stroke-width="1.2" />
+        <ellipse id="podium-ring-accent" cx="720" cy="364" rx="236" ry="40" stroke="#009ada" stroke-opacity="0.58" stroke-width="1.2" />
+        <ellipse cx="720" cy="364" rx="348" ry="64" stroke="rgba(255,255,255,0.08)" stroke-width="1" />
+      </svg>
+
+      <!-- 16 Transparent Colorful BMW Car Cutouts (Wide-Spaced, Zero Collisions, Zero Box Edges!) -->
+      <div class="oval-cars-layer" id="oval-cars-layer"></div>
+    </div>
+
+    <!-- Box-Free Floating Editorial Spotlight Info Synced to Center Podium Car -->
+    <div class="oval-spotlight-meta">
+      <div class="oval-meta-left">
+        <span class="editorial-kicker" id="oval-cat">ALPINE WHITE METALLIC · 01 / 16</span>
+        <h3 id="oval-name">BMW M5 Sedan (G90)</h3>
+      </div>
+      <div class="oval-meta-specs">
+        <div><small>EX-SHOWROOM</small><strong id="oval-price">₹2.12 Crore</strong></div>
+        <div><small>POWER</small><strong id="oval-hp">727 PS</strong></div>
+        <div><small>TORQUE</small><strong id="oval-torque">1,000 Nm</strong></div>
+        <div><small>0–100 KM/H</small><strong id="oval-accel">3.5 s</strong></div>
+      </div>
+      <div class="oval-meta-action">
+        <button class="oval-inspect-link" id="oval-inspect-btn">Open in 360° Studio ↑</button>
+      </div>
+    </div>
+
+    <div class="oval-progress-strip" id="oval-progress-strip" aria-label="Select BMW model or finish"></div>
+  </section>
+
+  <!-- ==================== CHAPTER 8: BOX-FREE DARK MOTORSPORT TWIN DYNO TELEMETRY ==================== -->
+  <section class="telemetry-section" id="compare">
+    <div class="telemetry-inner">
+      <div class="telemetry-head">
+        <div>
+          <span class="editorial-kicker">M MOTORSPORT TELEMETRY HUD</span>
+          <h2>Head-to-Head Dyno.</h2>
+        </div>
+        <p class="telemetry-sub">Select any two Alpine White BMW models to compare live twin dyno power curves, torque delivery, acceleration sprint, and India ex-showroom pricing.</p>
+      </div>
+
+      <!-- Dual Visual Car Face-Off + Borderless Architectural Selectors -->
+      <div class="duel-stage">
+        <div class="duel-side side-a">
+          <div class="duel-car-wrap">
+            <img id="cmp-img-a" src="./assets/images/m5_alpine_white.jpg" alt="First BMW Model" />
+            <div class="duel-car-fade"></div>
+          </div>
+          <div class="duel-select-wrap">
+            <span class="duel-tag tag-a">MACHINE 01</span>
+            <select id="cmp-a" class="duel-select" aria-label="First BMW Model"></select>
+          </div>
+          <div class="duel-subline" id="cmp-sub-a">4.4L Twin-Turbo V8 + M Hybrid · ₹2.12 Crore</div>
+        </div>
+
+        <!-- Center Animated Twin Radial SVG Power Dyno -->
+        <div class="duel-dyno-center">
+          <svg class="dyno-svg" viewBox="0 0 260 220" fill="none" aria-hidden="true">
+            <!-- Background Semi-Circle Tracks -->
+            <path d="M 30 164 A 100 100 0 0 1 230 164" stroke="rgba(255,255,255,0.08)" stroke-width="10" stroke-linecap="round" />
+            <path d="M 50 164 A 80 80 0 0 1 210 164" stroke="rgba(255,255,255,0.06)" stroke-width="8" stroke-linecap="round" />
+            <!-- Animated Arc A (Outer — M Sky Blue) -->
+            <path id="dyno-arc-a" d="M 30 164 A 100 100 0 0 1 230 164" stroke="#009ada" stroke-width="10" stroke-linecap="round" stroke-dasharray="314" stroke-dashoffset="40" />
+            <!-- Animated Arc B (Inner — M Crimson Red) -->
+            <path id="dyno-arc-b" d="M 50 164 A 80 80 0 0 1 210 164" stroke="#e7222e" stroke-width="8" stroke-linecap="round" stroke-dasharray="251" stroke-dashoffset="60" />
+            <text x="130" y="130" text-anchor="middle" fill="rgba(255,255,255,0.44)" font-size="9" letter-spacing="3" font-family="Inter, sans-serif">PEAK OUTPUT</text>
+            <text id="dyno-delta-main" x="130" y="156" text-anchor="middle" fill="#ffffff" font-size="22" font-weight="800" font-family="Syne, sans-serif">+102 PS</text>
+            <text id="dyno-delta-sub" x="130" y="178" text-anchor="middle" fill="#009ada" font-size="10" font-weight="600" letter-spacing="1.5" font-family="Inter, sans-serif">BMW M5 LEADS</text>
+          </svg>
+          <span class="vs-hairline">VS</span>
+        </div>
+
+        <div class="duel-side side-b">
+          <div class="duel-car-wrap">
+            <img id="cmp-img-b" src="./assets/images/m8_white.jpg" alt="Second BMW Model" />
+            <div class="duel-car-fade"></div>
+          </div>
+          <div class="duel-select-wrap">
+            <span class="duel-tag tag-b">MACHINE 02</span>
+            <select id="cmp-b" class="duel-select" aria-label="Second BMW Model"></select>
+          </div>
+          <div class="duel-subline" id="cmp-sub-b">4.4L M TwinPower Turbo V8 · ₹2.38 Crore</div>
+        </div>
+      </div>
+
+      <!-- Center-Out Diverging Architectural Laser Telemetry Spine (Zero Boxes!) -->
+      <div class="spine-telemetry" id="compare-bars"></div>
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER WITH SUBTLE BLUE BLINKING CREDIT ==================== -->
+  <footer class="site-footer">
+    <div class="footer-brand">
+      <span class="m-stripes"><i></i><i></i><i></i></span>
+      <span>BMW 3D Interactive Showroom · Alpine White Flagship Experience</span>
+    </div>
+    <div class="footer-credit">
+      Developed by
+      <a href="https://innovationhacks.in" target="_blank" rel="noopener" class="ih-blink-credit">
+        <span class="blue-pulse-dot" aria-hidden="true"></span>
+        Innovation Hacks (Lokesh)
+      </a>
+    </div>
+  </footer>
+
+  <!-- Continuous Motorsport Bottom Ticker -->
+  <div class="ticker-bar" aria-hidden="true">
+    <div class="ticker-track">
+      <span>BMW M5 (G90) ALPINE WHITE — 727 PS · ₹2.12 CR</span><i>·</i>
+      <span>BMW M8 COMPETITION — 625 PS · 0–100 IN 3.2S</span><i>·</i>
+      <span>BMW M4 COMPETITION — 530 PS · ₹1.63 CR</span><i>·</i>
+      <span>BMW XM HYBRID — 653 PS · ₹2.55 CR</span><i>·</i>
+      <span>BMW i7 M70 ELECTRIC — 1,100 NM · ₹2.58 CR</span><i>·</i>
+      <span>DEVELOPED BY INNOVATION HACKS (LOKESH)</span><i>·</i>
+      <span>BMW M5 (G90) ALPINE WHITE — 727 PS · ₹2.12 CR</span><i>·</i>
+      <span>BMW M8 COMPETITION — 625 PS · 0–100 IN 3.2S</span><i>·</i>
+      <span>BMW M4 COMPETITION — 530 PS · ₹1.63 CR</span><i>·</i>
+      <span>BMW XM HYBRID — 653 PS · ₹2.55 CR</span><i>·</i>
+    </div>
+  </div>
+
+  <script src="./data.js"></script>
+  <script src="./assets/frames/manifest.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
